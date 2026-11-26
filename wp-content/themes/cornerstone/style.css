@@ -1,0 +1,15 @@
+/*
+Theme Name: Cornerstone
+Theme URI: https://github.com/bdscherer/CTC
+Description: A fully customizable church and community theme. Every piece of visible content — hero, service times, ministries, sermons, events, staff, giving, contact details, footer, colors, fonts and even interface labels — is managed from Appearance → Customize and the WordPress editor. Nothing site-specific is hardcoded.
+Version: 1.0.0
+Requires at least: 6.3
+Tested up to: 6.9
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: cornerstone
+Tags: custom-colors, custom-logo, custom-menu, featured-images, theme-options, translation-ready, one-column, block-styles, wide-blocks
+*/
+
+/* All front-end styles live in assets/css/main.css. */
