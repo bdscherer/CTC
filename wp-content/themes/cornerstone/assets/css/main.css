@@ -133,7 +133,7 @@ hr { border: 0; border-top: 1px solid var(--ctc-border); margin: 2rem 0; }
 	border-bottom: 1px solid rgba(var(--ctc-header-text-rgb), .08);
 	z-index: 100;
 	position: relative;
-	transition: background-color .25s ease, box-shadow .25s ease;
+	transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 .has-sticky-header .site-header { position: sticky; top: 0; }
 .admin-bar.has-sticky-header .site-header { top: 32px; }
