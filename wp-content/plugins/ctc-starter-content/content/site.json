@@ -1,0 +1,50 @@
+{
+	"site": {
+		"title": "Christ the Cornerstone",
+		"tagline": "A Community of Disciples on Mission",
+		"logo": "cross-icon.png",
+		"icon": "cross-icon.png"
+	},
+	"media": {
+		"900001": { "file": "header.jpg", "alt": "" },
+		"900002": { "file": "cross-icon.png", "alt": "Christ the Cornerstone" },
+		"900003": { "file": "icon-community.png", "alt": "" },
+		"900004": { "file": "icon-disciples.png", "alt": "" },
+		"900005": { "file": "icon-mission.png", "alt": "" }
+	},
+	"pages": [
+		{ "slug": "home", "title": "Home", "file": "home.html", "front": true },
+		{ "slug": "new-here", "title": "New Here", "file": "new-here.html" },
+		{ "slug": "calendar", "title": "Calendar", "file": "calendar.html" },
+		{ "slug": "giving", "title": "Donations", "file": "giving.html" },
+		{ "slug": "contact", "title": "Contact", "file": "contact.html" },
+		{ "slug": "members", "title": "Members", "file": "members.html" }
+	],
+	"navigation": {
+		"900101": {
+			"title": "Main",
+			"items": [
+				{ "label": "Home", "page": "home" },
+				{ "label": "Members", "page": "members", "className": "is-style-button" },
+				{ "label": "New Here", "page": "new-here" }
+			]
+		},
+		"900102": {
+			"title": "Footer",
+			"items": [
+				{ "label": "New Here", "page": "new-here" },
+				{ "label": "Calendar", "page": "calendar" },
+				{ "label": "Donations", "page": "giving" },
+				{ "label": "Contact", "page": "contact" }
+			]
+		}
+	},
+	"parts": {
+		"header": { "title": "Header", "file": "part-header.html" },
+		"footer": { "title": "Footer", "file": "part-footer.html" }
+	},
+	"events": [
+		{ "title": "CTC Gathering", "start": "2026-12-06", "time": "10:00 am" },
+		{ "title": "CTC Gathering", "start": "2026-12-13", "time": "10:00 am" }
+	]
+}

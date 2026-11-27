@@ -1,0 +1,41 @@
+<!--meta {"slug":"calendar","title":"Calendar","categories":["cornerstone-sections"],"description":"Page title, a side note about regular gatherings, and the list of upcoming events.","keywords":["events","calendar","schedule","what's on"]} -->
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"clamp(56px, 8vw, 96px)","bottom":"clamp(72px, 9vw, 112px)"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull">
+<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:paragraph {"className":"is-style-eyebrow-rust","style":{"spacing":{"margin":{"bottom":"0"}}}} -->
+<p>{{Section label}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"top":"0","bottom":"clamp(40px, 6vw, 72px)"}}}} -->
+<h1 class="wp-block-heading">{{Calendar title}}</h1>
+<!-- /wp:heading -->
+<!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"64px","top":"40px"}}}} -->
+<div class="wp-block-columns">
+<!-- wp:column {"width":"260px"} -->
+<div class="wp-block-column">
+<!-- wp:group {"style":{"border":{"top":{"color":"var:preset|color|ink","width":"2px"}},"spacing":{"padding":{"top":"22px"}}},"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"is-style-eyebrow"} -->
+<p>{{Every week}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"style":{"typography":{"fontWeight":"300","lineHeight":"1.5"}},"fontSize":"fact","fontFamily":"serif"} -->
+<p>{{Day and time}}<br>{{Place}}</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p>{{A short note about regular gatherings.}}</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+<!-- wp:column -->
+<div class="wp-block-column">
+<!-- wp:cornerstone/upcoming-events {"count":20} /-->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->

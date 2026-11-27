@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cornerstone/contact-form",
+	"title": "Contact Form",
+	"category": "widgets",
+	"icon": "email",
+	"description": "A simple contact form that emails messages to you. All labels are editable.",
+	"keywords": [ "contact", "form", "email" ],
+	"textdomain": "cornerstone",
+	"attributes": {
+		"recipient": { "type": "string", "default": "" },
+		"nameLabel": { "type": "string", "default": "" },
+		"emailLabel": { "type": "string", "default": "" },
+		"showPhone": { "type": "boolean", "default": false },
+		"phoneLabel": { "type": "string", "default": "" },
+		"messageLabel": { "type": "string", "default": "" },
+		"buttonLabel": { "type": "string", "default": "" },
+		"successText": { "type": "string", "default": "" },
+		"errorText": { "type": "string", "default": "" },
+		"note": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"spacing": { "margin": true, "padding": true },
+		"__experimentalBorder": { "color": true, "width": true, "style": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

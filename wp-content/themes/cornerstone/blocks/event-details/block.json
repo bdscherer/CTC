@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cornerstone/event-details",
+	"title": "Event Details",
+	"category": "theme",
+	"icon": "location",
+	"description": "Shows the current event's date, time, location and link button. Use in the single event template.",
+	"textdomain": "cornerstone",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"dateLabel": { "type": "string", "default": "" },
+		"timeLabel": { "type": "string", "default": "" },
+		"locationLabel": { "type": "string", "default": "" },
+		"dateFormat": { "type": "string", "default": "" },
+		"directionsLabel": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "spacing": { "margin": true } },
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

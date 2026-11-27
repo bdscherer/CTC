@@ -1,64 +1,58 @@
-# Cornerstone: a fully customizable church WordPress theme
+# Cornerstone: an editable block theme for Christ the Cornerstone
 
-`wp-content/themes/cornerstone` is a classic WordPress theme. Nothing about a specific site is hardcoded in it: no name, wording, times, addresses, links, people or images.
+This repository contains:
 
-Every visible piece of content lives in the WordPress database and is edited in WordPress itself:
-
-| What | Where it's edited |
+| Folder | What it is |
 |---|---|
-| Logo, site title, tagline, favicon | **Appearance → Customize → Site Identity** |
-| Colours (15 tokens), fonts (20 + any Google Font), sizes, corner radius, button shape, layouts | **Customize → Theme: Brand & Design** |
-| Address, phone, email, map, office hours | **Customize → Theme: Brand & Design → Contact Details** |
-| Header layout, sticky/transparent header, header button, announcement bar | **Customize → Theme: Header** |
-| Home page: 17 sections, drag-to-reorder, each can be turned on or off | **Customize → Theme: Front Page Sections** |
-| Sermons, events, ministries, staff: rename, change URL slug, change listing headings, or disable | **Customize → Theme: Content Types** |
-| Footer text, widget columns, copyright line (`{year}`, `{site}`), social links | **Customize → Theme: Footer** |
-| **Every interface word** ("Menu", "Search", "Read more", "Watch", "Register", the 404 text…) | **Customize → Theme: Interface Text** |
-| Menus (primary and footer) | **Appearance → Menus** |
-| Footer widget columns and sidebar | **Appearance → Widgets** |
-| Pages and posts | Block editor, using your colours and fonts |
-| Back up or move all settings | **Appearance → Theme Settings** (JSON export/import) |
+| `wp-content/themes/cornerstone/` | **The theme.** A WordPress block theme in the editorial style of christthecornerstonecommunity.org: Newsreader + Archivo type, parchment, ink and rust. **It contains no church-specific text.** |
+| `wp-content/plugins/ctc-starter-content/` | **Optional one-time importer.** It recreates the current site's pages, wording, menus, header, footer, logo and photos as normal editable content. Run it once, then delete it. |
+| `dev/` | Build tooling for maintainers (see below). Not needed on the live site. |
 
-## Front-page sections
+## Everything is a section you can edit
 
-Hero (image or video background, overlay, up to 3 buttons) · Gathering/service times · Welcome (text + image) · Feature cards · Featured video/livestream (any oEmbed or embed code) · Latest sermons · Upcoming events · Ministries · Staff · Latest blog posts · Giving (buttons and/or your provider's embed) · Call-to-action banner · Front page editor content · 3 × "embedded page" (build anything in the block editor, then drop it in) · Contact & map.
+Every page is built from **sections** (block patterns). In the page editor, click **+ → Patterns → Cornerstone: Sections** and insert any of these, as often as you like and in any order:
 
-Each section has its own label, heading, intro, background (page/alt/dark/primary/accent/image), alignment, spacing and anchor ID, so menu items can link to `#anchor`. A section with no content is skipped automatically, so a fresh install shows only your site title and nothing else.
-
-## Content types
-
-| Type | Detail fields |
+| Section | Looks like |
 |---|---|
-| **Sermons** (+ Series taxonomy) | speaker, scripture, video URL (oEmbed), audio MP3, notes PDF |
-| **Events** | start/end date, free-text time, recurrence note, location, address, registration link and label. The listing shows upcoming events, with a past-events tab |
-| **Ministries** | tagline, contact name and email, optional external link |
-| **Staff** | role, email, phone. Ordered by "Order" |
+| Hero with dates | Dark photo banner, large headline with an emphasised word, intro, the next gatherings, two buttons |
+| Scripture or quote | Reference in a narrow column beside a large quotation with a highlighted phrase |
+| Three pillars | Three numbered columns (I, II, III) with an icon, title and text, separated by hairlines |
+| Page header | Small label, big title, intro paragraph |
+| Three facts | Three labelled answers side by side ("When / What to expect / Children") |
+| Calendar | Title, a "regular gatherings" note and the live list of upcoming events |
+| Giving | Heading and explanation beside a framed box of amount buttons and give-once / give-monthly links |
+| Contact | Introduction and contact rows beside a working contact form |
+| Members area | List of member resources beside a sign-in box |
+| Text beside image, Text section, Full-width image, Dark statement band, Button row | General-purpose layouts |
 
-## About the defaults
+Once a section is inserted, every word, link, image, colour and spacing value in it can be edited. You can delete, duplicate or move it up and down, or add any other WordPress block inside it. You can also save your own sections as reusable patterns.
 
-* **Content defaults are empty.** If you leave a heading blank, it is not printed.
-* **Design defaults** (a neutral navy/gold palette, Playfair Display + Source Sans 3) are only starting values. Change them in the Customizer.
-* **Interface labels** have generic, translatable fallbacks such as "Search" and "Menu", so the site works before you configure it. Each one is shown as a placeholder in *Theme: Interface Text* and can be replaced. Enter a single space to hide a label.
-* Developers can filter anything: `ctc_schema`, `ctc_text_defaults`, `ctc_front_sections`, `ctc_font_choices`, `ctc_icons`, `ctc_mod`, `ctc_text`.
+* **Header and footer:** edit them in **Appearance → Editor → Patterns → Header / Footer**. The logo, title, menus, statement text and bottom line are all ordinary blocks.
+* **Menus:** **Appearance → Editor → Navigation**. To make a menu item look like the dark "Members" button, choose the *Button* style for that item.
+* **Colours and fonts:** **Appearance → Editor → Styles**. They change site-wide.
+* **Events:** use the **Events** menu in the admin. The **Upcoming Events** block shows them either as rows (for the calendar) or as date facts (for the hero). Visitors see upcoming events by default, and past events are at `/events/?past=1`. You can turn events off or rename them under **Appearance → Theme Options**.
+* **Contact form:** the **Contact Form** block emails messages to the address set in its sidebar, or to the site admin if left empty. All of its labels are editable.
+
+The theme's only built-in wording is generic, translatable placeholder text inside the section patterns ("Heading", "Button text"…), which you replace when you insert a section, plus default form labels ("Name", "Email") that you can override.
 
 ## Install
 
-1. Copy `wp-content/themes/cornerstone` into your site's `wp-content/themes/`, or zip that folder and upload it under **Appearance → Themes → Add New → Upload**.
-2. Activate it. Permalinks are refreshed automatically.
-3. Open **Appearance → Customize** and work through the *Theme:* panels.
+1. Upload `wp-content/themes/cornerstone` to the site's `wp-content/themes/` folder and activate **Cornerstone**.
+2. Under **Settings → Permalinks**, choose "Post name" and save.
+3. *(Optional, to start from the current site.)* Upload `wp-content/plugins/ctc-starter-content`, activate it, open **Tools → Import Starter Content**, click **Import**, then deactivate and delete the plugin.
 
-Requires WordPress 6.3+ and PHP 7.4+.
+Requires WordPress 6.6+ and PHP 7.4+. The fonts are bundled, so nothing loads from Google.
 
-## Code map
+### What the importer creates
+
+* **Pages:** Home (hero, scripture, the three pillars) and New Here, both with the current site's wording. It also creates Calendar, Donations, Contact and Members. Those four don't exist on the live site yet, so they use the section designs with placeholder text for you to fill in.
+* **Other content:** the main menu (Home, Members, New Here), the footer menu (New Here, Calendar, Donations, Contact), the header and footer, the logo, the header photo, the three icons, the site title and tagline, and the two upcoming "CTC Gathering" events.
+* **What it leaves alone:** existing pages with the same address. It doesn't recreate the old "Sample Page".
+
+## For maintainers: rebuilding patterns
+
+Section sources live in `dev/src/` as block markup. `{{text}}` marks translatable placeholder text, and `{{IMG:file}}` marks a bundled image. `dev/build.sh` runs every block through WordPress's own parser (via Playwright) so the generated files always pass the editor's validation. It then writes `patterns/*.php`, `templates/`, `parts/` and the importer's content:
 
 ```
-inc/schema.php          one declarative map of every setting (drives Customizer, sanitising, export)
-inc/defaults.php        generic interface-label fallbacks
-inc/customizer.php      builds the Customizer from the schema
-inc/customizer-controls.php + assets/js/customizer-controls.js   repeater & sortable controls
-inc/post-types.php      sermons, series, events, ministries, staff
-inc/meta-boxes.php      detail fields for those types
-inc/dynamic-css.php     CSS variables from colour/typography/layout settings
-inc/template-tags.php   rendering helpers
-template-parts/sections one template per front-page section
+dev/build.sh http://localhost:8080 admin password   # any local WP with Cornerstone active
 ```

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cornerstone/upcoming-events",
+	"title": "Upcoming Events",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Lists upcoming (or past) events from the Events section, as rows or as compact date facts.",
+	"keywords": [ "calendar", "events", "dates" ],
+	"textdomain": "cornerstone",
+	"attributes": {
+		"count": { "type": "number", "default": 5 },
+		"layout": { "type": "string", "default": "list", "enum": [ "list", "facts" ] },
+		"past": { "type": "boolean", "default": false },
+		"dateFormat": { "type": "string", "default": "D, M j" },
+		"showLocation": { "type": "boolean", "default": true },
+		"showTime": { "type": "boolean", "default": true },
+		"emptyText": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": false },
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
